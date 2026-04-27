@@ -1,0 +1,372 @@
+
+.diagram {
+  width: 100%;
+  height: auto;
+  min-width: 1180px;
+  display: block;
+}
+
+/* Building frame */
+.building-frame {
+  fill: none;
+  stroke: #1e2c44;
+  stroke-width: 1;
+  stroke-dasharray: 4 3;
+  opacity: 0.6;
+}
+
+.building-tag {
+  fill: #11192a;
+  stroke: #3b82f6;
+  stroke-width: 1.2;
+  filter: drop-shadow(0 2px 8px rgba(59, 130, 246, 0.25));
+}
+.building-name {
+  fill: #e3e9f4;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  font-family: 'Inter', sans-serif;
+}
+.building-dims {
+  fill: #7a91b8;
+  font-size: 9px;
+  font-family: 'JetBrains Mono', monospace;
+  letter-spacing: 0.5px;
+}
+
+/* Floor */
+.floor-base {
+  fill: url(#roomGrad);
+  stroke: #2d3f5f;
+  stroke-width: 1;
+}
+.corridor-base {
+  fill: url(#corridorGrad);
+}
+.corridor-label {
+  fill: #44587a;
+  font-size: 7px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  font-family: 'Inter', sans-serif;
+  pointer-events: none;
+}
+
+/* Room */
+.room {
+  fill: #152035;
+  stroke: #2a3d5c;
+  stroke-width: 0.8;
+  transition: fill 0.15s, stroke 0.15s;
+  cursor: pointer;
+}
+.room:hover {
+  fill: #1a2c4a;
+  stroke: #5b7fb8;
+}
+.room.empty {
+  fill: #0d1525;
+  stroke-dasharray: 2 3;
+  stroke: #202e46;
+  cursor: default;
+}
+.room.selected {
+  fill: #1b3558;
+  stroke: #3b82f6;
+  stroke-width: 1.5;
+  filter: drop-shadow(0 0 6px rgba(59, 130, 246, 0.45));
+}
+.room-label {
+  fill: #bfd1ee;
+  font-size: 8px;
+  font-weight: 700;
+  font-family: 'JetBrains Mono', monospace;
+  letter-spacing: 0.5px;
+}
+.room-count {
+  fill: #f59e0b;
+  font-size: 7.5px;
+  font-weight: 600;
+  font-family: 'JetBrains Mono', monospace;
+}
+.room-count.zero {
+  fill: #3d4d68;
+}
+
+/* Floor label */
+.floor-label-bg {
+  fill: #111b2e;
+  stroke: #2d3f5f;
+  stroke-width: 1;
+}
+.floor-label-top {
+  fill: #64748b;
+  font-size: 7px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  font-family: 'Inter', sans-serif;
+}
+.floor-label-num {
+  fill: #f59e0b;
+  font-size: 16px;
+  font-weight: 800;
+  font-family: 'JetBrains Mono', monospace;
+}
+
+/* Computer icon */
+.pc {
+  transition: filter 0.2s;
+}
+.pc-screen {
+  fill: #0a1220;
+  stroke: #3b82f6;
+  stroke-width: 0.5;
+}
+.pc-display {
+  fill: #2563eb;
+}
+.pc-neck {
+  stroke: #3b82f6;
+  stroke-width: 0.5;
+}
+.pc-stand {
+  fill: #60a5fa;
+}
+.pc.highlighted .pc-display {
+  fill: #fbbf24;
+}
+.pc.highlighted .pc-screen {
+  stroke: #fbbf24;
+}
+.pc.highlighted .pc-stand {
+  fill: #fde047;
+}
+.pc.highlighted {
+  filter: drop-shadow(0 0 4px rgba(251, 191, 36, 0.8));
+}
+
+/* FOMAU */
+.fomau-body {
+  fill: #064e3b;
+  stroke: #10b981;
+  stroke-width: 0.4;
+}
+.fomau-led {
+  fill: #065f46;
+}
+.fomau-led.on {
+  fill: #4ade80;
+}
+
+/* Cables */
+.pc-cable {
+  stroke: #2d4a6f;
+  stroke-width: 0.35;
+  opacity: 0.55;
+  fill: none;
+  pointer-events: none;
+}
+
+/* Trunks */
+.trunk-segment {
+  stroke: #10b981;
+  stroke-width: 1;
+  stroke-dasharray: 3 2.5;
+  fill: none;
+  opacity: 0.85;
+}
+.trunk-main {
+  stroke: #22c55e;
+  stroke-width: 1.6;
+  fill: none;
+  opacity: 0.95;
+  filter: drop-shadow(0 0 3px rgba(34, 197, 94, 0.4));
+}
+.dist-label {
+  fill: #6b7f9e;
+  font-size: 6px;
+  font-family: 'JetBrains Mono', monospace;
+  pointer-events: none;
+}
+
+/* Path highlight */
+.path-highlight {
+  stroke: #fbbf24 !important;
+  stroke-width: 2.2 !important;
+  opacity: 1 !important;
+  filter: drop-shadow(0 0 4px rgba(251, 191, 36, 0.9)) !important;
+  stroke-dasharray: none !important;
+}
+
+/* Hub */
+.hub-group {
+  cursor: pointer;
+  transition: filter 0.2s;
+}
+.hub-body {
+  fill: #064e3b;
+  stroke: #10b981;
+  stroke-width: 1;
+}
+.hub-top {
+  fill: #0a5f45;
+}
+.hub-led {
+  fill: #6ee7b7;
+}
+.hub-label {
+  fill: #34d399;
+  font-size: 7px;
+  font-weight: 700;
+  font-family: 'JetBrains Mono', monospace;
+  letter-spacing: 0.5px;
+}
+.hub-group:hover .hub-body {
+  filter: drop-shadow(0 0 5px rgba(16, 185, 129, 0.8));
+}
+.hub-group.highlighted .hub-body {
+  fill: #78350f;
+  stroke: #fbbf24;
+}
+.hub-group.highlighted {
+  filter: drop-shadow(0 0 5px rgba(251, 191, 36, 0.9));
+}
+.hub-group.highlighted .hub-led {
+  fill: #fde047;
+}
+.hub-group.selected .hub-body {
+  stroke: #3b82f6;
+  stroke-width: 1.6;
+}
+
+/* Switch */
+.sw-group {
+  cursor: pointer;
+}
+.sw-body {
+  fill: #78350f;
+  stroke: #f59e0b;
+  stroke-width: 1.2;
+  filter: drop-shadow(0 2px 6px rgba(245, 158, 11, 0.3));
+}
+.sw-top {
+  fill: #92400e;
+}
+.sw-port {
+  fill: #fbbf24;
+}
+.sw-port.backbone {
+  fill: #ef4444;
+  stroke: #fca5a5;
+  stroke-width: 0.4;
+}
+.sw-port-label {
+  fill: #fbbf24;
+  font-size: 5.5px;
+  font-family: 'JetBrains Mono', monospace;
+  letter-spacing: 0.5px;
+}
+.sw-port-label.bb {
+  fill: #fca5a5;
+}
+.sw-label {
+  fill: #fbbf24;
+  font-size: 11px;
+  font-weight: 800;
+  font-family: 'JetBrains Mono', monospace;
+  letter-spacing: 1.5px;
+}
+.sw-sub {
+  fill: #94a3b8;
+  font-size: 7.5px;
+  font-family: 'Inter', sans-serif;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+}
+.sw-group.highlighted .sw-body {
+  filter: drop-shadow(0 0 8px rgba(251, 191, 36, 0.95));
+}
+.sw-group.selected .sw-body {
+  stroke: #3b82f6;
+  stroke-width: 1.8;
+}
+
+/* Backbone */
+.backbone-group {
+  cursor: pointer;
+}
+.backbone-shadow {
+  stroke: #7f1d1d;
+  stroke-width: 5;
+  opacity: 0.4;
+  filter: blur(2px);
+}
+.backbone-line {
+  stroke: url(#bbGrad);
+  stroke-width: 2.5;
+}
+.backbone-flow {
+  stroke: #fde047;
+  stroke-width: 1.2;
+  stroke-dasharray: 6 10;
+  fill: none;
+  opacity: 0.85;
+}
+.backbone-flow.animate {
+  animation: dashflow 1.4s linear infinite;
+}
+@keyframes dashflow {
+  to {
+    stroke-dashoffset: -16;
+  }
+}
+.break-slash {
+  stroke: #131c2a;
+  stroke-width: 8;
+  stroke-linecap: round;
+}
+.bb-pill {
+  fill: #11192a;
+  stroke: #ef4444;
+  stroke-width: 1.5;
+  filter: drop-shadow(0 0 6px rgba(239, 68, 68, 0.5));
+}
+.bb-pill-label {
+  fill: #f87171;
+  font-size: 9px;
+  font-weight: 800;
+  font-family: 'JetBrains Mono', monospace;
+}
+.bb-pill-sub {
+  fill: #94a3b8;
+  font-size: 6px;
+  font-family: 'JetBrains Mono', monospace;
+  letter-spacing: 1px;
+}
+.backbone-title {
+  fill: #ef4444;
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 2.5px;
+  font-family: 'Inter', sans-serif;
+}
+.backbone-sub {
+  fill: #64748b;
+  font-size: 9px;
+  letter-spacing: 0.5px;
+  font-family: 'Inter', sans-serif;
+}
+.backbone-group.path-highlight .backbone-line {
+  stroke: #fbbf24;
+  stroke-width: 3.5;
+  filter: drop-shadow(0 0 6px rgba(251, 191, 36, 0.9));
+}
+
+.legend-title {
+  fill: #475569;
+  font-size: 10px;
+  font-family: 'Inter', sans-serif;
+  letter-spacing: 1px;
+}
